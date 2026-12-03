@@ -14,18 +14,32 @@ OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
 MAX_CHARS = 140
 
 
-def main():
-    line = LINE.strip()
-    if not line:
+def validate(line):
+    """The gate only accepts 1-140 chars of real text, so check before writing."""
+    text = line.strip()
+    if not text:
         raise SystemExit("entry line is empty")
-    if len(line) > MAX_CHARS:
-        raise SystemExit(f"entry line is {len(line)} chars, over the {MAX_CHARS} limit")
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    # Clear only the contents of /output, never the directory itself.
-    for name in os.listdir(OUTPUT_DIR):
-        path = os.path.join(OUTPUT_DIR, name)
-        if os.path.isfile(path) or os.path.islink(path):
-            os.remove(path)
+    if len(text) > MAX_CHARS:
+        raise SystemExit(
+            f"entry line is {len(text)} chars, over the {MAX_CHARS} limit"
+        )
+    if text != line:
+        raise SystemExit("entry line has leading or trailing whitespace")
+    return text
+
+
+def clear_output_dir(path):
+    """Remove only the contents of the output dir, never the directory itself."""
+    os.makedirs(path, exist_ok=True)
+    for name in os.listdir(path):
+        entry = os.path.join(path, name)
+        if os.path.isfile(entry) or os.path.islink(entry):
+            os.remove(entry)
+
+
+def main():
+    line = validate(LINE)
+    clear_output_dir(OUTPUT_DIR)
     with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
         f.write(line)
 
