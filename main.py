@@ -7,7 +7,7 @@ explaining why it dropped the connection at the worst possible moment.
 
 import os
 
-LINE = "I heard you say 'I do' and panicked. I have commitment issues and, honestly, so does my signal."
+LINE = "I cut out the second you told your date 'I'm a great listener' — I laughed so hard I forgot how to router."
 
 OUTPUT_DIR = "/output"
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
