@@ -7,7 +7,7 @@ explaining why it dropped the connection at the worst possible moment.
 
 import os
 
-LINE = "I cut out the second you told your date 'I'm a great listener' — I laughed so hard I forgot how to router."
+LINE = "I dropped the second you told your date 'I'm a great listener' — I laughed so hard I forgot how to router."
 
 OUTPUT_DIR = "/output"
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
@@ -25,6 +25,8 @@ def validate(line):
         )
     if text != line:
         raise SystemExit("entry line has leading or trailing whitespace")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("entry line must be a single line")
     return text
 
 
